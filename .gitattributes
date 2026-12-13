@@ -1,0 +1,6 @@
+# Everything here is consumed by Linux tools inside the Docker container (make, bash),
+# which choke on CRLF; keep LF in the working copy regardless of core.autocrlf.
+* text=auto eol=lf
+*.sprx binary
+*.prx binary
+*.elf binary
