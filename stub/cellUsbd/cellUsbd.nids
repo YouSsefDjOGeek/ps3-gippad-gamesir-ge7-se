@@ -1,0 +1,29 @@
+# libusbd.sprx, export library "cellUsbd" (the LIBRARY_NAME PSL1GHT's own
+# ppu/sprx/libusb/config.h uses for the same library).  Sony's function names,
+# one per line; `prxgen nids' computes each NID as the first four bytes of
+# SHA-1(name + fixed suffix), little-endian (tools/prxgen/nid.c).
+#
+# Every name below was cross-checked before the first build: its computed NID
+# equals the NID PSL1GHT lists for the same function in
+# ppu/sprx/libusb/exports.h (under PSL1GHT's own names, from a firmware dump):
+#   cellUsbdRegisterExtraLdd      0x7fe92c54  = usbRegisterExtraLddEx
+#   cellUsbdUnregisterExtraLdd    0x90460081  = usbUnregisterExtraLddEx
+#   cellUsbdScanStaticDescriptor  0x2fb08e1e  = usbScanStaticDescriptor
+#   cellUsbdOpenPipe              0x254289ac  = usbOpenPipe
+#   cellUsbdClosePipe             0x9763e962  = usbClosePipe
+#   cellUsbdInterruptTransfer     0x0f411262  = usbInterruptTransferEx
+#   cellUsbdControlTransfer       0x97cf128e  = usbControlTransferEx
+#
+# cellUsbdSetConfiguration is deliberately NOT here.  In Sony's cell/usbd.h it
+# is a macro that builds a SET_CONFIGURATION setup packet and calls
+# cellUsbdControlTransfer (PSL1GHT's usb/usb.h, ported from it, has the same
+# usbSetConfiguration macro), and its computed NID 0x434a8c2b appears in no
+# export table.  Importing it would leave an unresolvable import in the module.
+# usb.c builds the request itself.
+cellUsbdRegisterExtraLdd
+cellUsbdUnregisterExtraLdd
+cellUsbdScanStaticDescriptor
+cellUsbdOpenPipe
+cellUsbdClosePipe
+cellUsbdInterruptTransfer
+cellUsbdControlTransfer

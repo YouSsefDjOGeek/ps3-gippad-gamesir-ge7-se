@@ -1,0 +1,17 @@
+# The pad library (cellPad*), export library "sys_io".  The task brief guessed
+# "cellPad" for this name; the real export-library name is "sys_io": that is the
+# LIBRARY_NAME in PSL1GHT's ppu/sprx/libio/config.h, whose exports.h lists these
+# same functions (as ioPadLdd*) with NIDs from a firmware dump, and it is what
+# Sony's -lio_stub (ps3xpad's Makefile) resolves to.
+#
+# Cross-check, computed NID = PSL1GHT's libio NID for the same function:
+#   cellPadLddRegisterController    0x20a97ba2  = ioPadLddRegisterController
+#   cellPadLddUnregisterController  0xe442faa8  = ioPadLddUnregisterController
+#   cellPadLddGetPortNo             0x8b8231e5  = ioPadLddGetPortNo
+#   cellPadLddDataInsert            0xbafd6409  = ioPadLddDataInsert
+#   cellPadSetPortSetting           0x578e3c98  = ioPadSetPortSetting
+cellPadLddRegisterController
+cellPadLddUnregisterController
+cellPadLddGetPortNo
+cellPadLddDataInsert
+cellPadSetPortSetting
