@@ -76,6 +76,13 @@ pipes, unregisters the LDD and joins the thread. No retries that could spin.
 
 0. Toolchain built; template plugin loads and notifies. (gate for everything else)
 1. Skeleton: main + log + usb registration; attach logs the descriptor and pipes. No pad.
+1b. Mode-switch experiment (unverified hypothesis, cheap, big payoff): Windows gets the pad
+   as `3537:10A0` (XInput) while Linux and the PS3 get `3537:1010`, which fits firmware
+   that fingerprints the host by the Microsoft OS string descriptor request
+   (GET_DESCRIPTOR, type string, index 0xEE, langid 0) that only Windows sends. At
+   attach, send that request once over the control pipe and log whether the device
+   detaches and re-enumerates as `10A0`. If it does, the existing `xpad.sprx` (already
+   configured for `10A0`) drives it and steps 2-4 are unnecessary.
 2. gip init + read loop; log the first input packets as hex.
 3. vpad: register the pad, map and insert data; XMB cursor moves.
 4. Guide→PS with ack; unplug/replug; `module_stop` clean; load twice across a reboot.
