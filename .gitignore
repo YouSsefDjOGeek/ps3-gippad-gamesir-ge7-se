@@ -1,0 +1,8 @@
+toolchain/
+build/
+*.log
+*.o
+*.elf
+*.prx
+*.sprx
+*.map
