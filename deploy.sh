@@ -1,5 +1,5 @@
-# SPDX-License-Identifier: GPL-2.0-only
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Upload build/gippad.sprx to the PS3 and load it through webMAN.
 #   ./deploy.sh [ps3-ip] [slot]      default 192.168.1.4, slot 3
 # A plugin cannot be reloaded into a slot without a reboot (HEN keeps the old entry):
