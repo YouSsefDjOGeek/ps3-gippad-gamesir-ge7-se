@@ -134,12 +134,9 @@ any crash.
 
 v0.1 works on the owner's PS3 (CEX 4.93 + PS3HEN 3.6.0): the G7 SE navigates the XMB and
 its Xbox button opens the PS menu. Installed permanently: `/dev_hdd0/boot_plugins.txt` lists
-`/dev_hdd0/plugins/gippad.sprx` after webMAN. The exact binary installed is
-`release/gippad-v0.1.sprx`.
+`/dev_hdd0/plugins/gippad.sprx` after webMAN. The binary is not in the repository: build it with `./build.sh`.
 
-Not yet confirmed by a test: button-by-button mapping, unplug/replug, and in-game input
-(the data-insert-mode syscall argument in `src/vpad.c` is the one open question; it only
-affects games, not the XMB).
+Also confirmed by the owner on 2026-12-13: button mapping, unplug/replug, and in-game input.
 
 ### If the XMB ever misbehaves after boot
 
@@ -150,3 +147,17 @@ plugin's line from the boot list over FTP and restart:
     # delete the gippad line, then
     curl -T boot_plugins.txt ftp://<ps3>/dev_hdd0/boot_plugins.txt
     curl http://<ps3>/restart.ps3
+
+## Licence and credits
+
+GPL-2.0-only (see `LICENSE`). The Xbox One protocol handling in `src/gip.c` is written from
+the Linux kernel's `xpad.c` driver, which is GPL-2.0, so this project carries the same licence.
+
+Built on the work of: the ps3dev team (PSL1GHT, ps3toolchain), OsirisX and mrkoelie (PS3xPAD),
+aldostools (webMAN MOD), the RPCS3 team, and the Linux `xpad` driver's authors. See
+`reference/README.md`.
+
+PlayStation and PS3 are trademarks of Sony Interactive Entertainment; Xbox is a trademark of
+Microsoft; GameSir is a trademark of its owner. This project is not affiliated with or endorsed
+by any of them. It runs only on a console with PS3HEN or a custom firmware and does not itself
+modify or circumvent anything.

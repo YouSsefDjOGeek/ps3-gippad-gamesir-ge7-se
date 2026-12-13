@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0-only
 #---------------------------------------------------------------------------------
 # gippad: a wired GameSir G7 SE (Xbox One / GIP protocol) as a PS3 controller,
 # as a VSH plugin for HEN/CFW.  `make' builds:

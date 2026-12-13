@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
 /* Import record for libusbd.sprx's export library "cellUsbd": the same
    LIBRARY_NAME and header words as PSL1GHT's ppu/sprx/libusb/config.h, which
    imports the same library under PSL1GHT's function names.

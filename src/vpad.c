@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
 /*
  * vpad.c - the PS3 side: a virtual ("LDD") controller that the XMB and games
  * read like any pad.  Register it, convert a decoded GIP state into CellPadData

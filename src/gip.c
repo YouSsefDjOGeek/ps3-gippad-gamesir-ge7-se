@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
 /*
  * gip.c - the Xbox One wire protocol ("GIP"), as the Linux xpad driver speaks
  * it (reference/linux/xpad.c).  Bytes and offsets are copied from there, not

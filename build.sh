@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0-only
 #!/usr/bin/env bash
 # Build gippad.sprx inside the toolchain container (image ps3dev-build, toolchain in
 # the Docker volume ps3dev). Run from Git Bash on Windows or any shell with Docker.

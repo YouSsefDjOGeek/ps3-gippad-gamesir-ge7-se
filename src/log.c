@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
 /*
  * log.c - append-only text log at /dev_hdd0/plugins/gippad.log.
  *

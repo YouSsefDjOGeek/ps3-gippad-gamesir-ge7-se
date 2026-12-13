@@ -30,7 +30,7 @@ works), button remapping, Bluetooth.
 - webMAN loads a plugin with `GET http://<ps3>/loadprx.ps3?prx=<path>&slot=N` and
   unloads with `/unloadprx.ps3?slot=N`. On HEN an unloaded module keeps its slot entry,
   so a *reload* needs `GET /restart.ps3`; HEN came back enabled by itself after that.
-- PS3 address is DHCP (MAC `00:24:8D:C1:B8:FC`); `.4` today, `.15` before. FTP and
+- PS3 address is DHCP and has changed between boots; reserve it on the router. FTP and
   HTTP on the PS3 need no credentials.
 - The PS3 drives the owner's DualSense natively; the old `xpad.sprx` is not needed and
   must stay unloaded while testing so it cannot compete for the pad.

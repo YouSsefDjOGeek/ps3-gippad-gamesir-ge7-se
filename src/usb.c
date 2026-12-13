@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
 /*
  * usb.c - claim the G7 SE through cellUsbd, open its pipes, run the interrupt
  * read loop and the out queue.
