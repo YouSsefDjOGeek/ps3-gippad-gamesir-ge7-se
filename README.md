@@ -55,8 +55,17 @@ same functions under PSL1GHT names with NIDs from a firmware dump.
 
 ## Build
 
-In the `ps3tc` Docker container (image `ps3dev-build`), with the toolchain on
-the `ps3dev` volume at `/usr/local/ps3dev` and this directory mounted at `/src`:
+The short way, from Git Bash or any shell with Docker:
+
+```sh
+./build.sh          # -> build/gippad.sprx
+./deploy.sh         # upload + load into slot 3 on 192.168.1.4 (args: [ip] [slot])
+./log.sh            # print /dev_hdd0/plugins/gippad.log
+```
+
+What `build.sh` does by hand: in the `ps3tc` Docker container (image
+`ps3dev-build`), with the toolchain on the `ps3dev` volume at
+`/usr/local/ps3dev` and this directory mounted at `/src`:
 
 ```sh
 docker run --rm -v ps3dev:/usr/local/ps3dev -v "$PWD":/src -w /src \
