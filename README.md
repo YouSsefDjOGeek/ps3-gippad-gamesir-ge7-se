@@ -129,3 +129,24 @@ any crash.
 - `reference/linux/xpad.c` — the GIP protocol: init packets, input layout, Guide ack.
 - `toolchain/PSL1GHT/PRX.md` — how VSH plugins are built and the 8-byte
   function-descriptor trap for callbacks.
+
+## Status (2026-12-13)
+
+v0.1 works on the owner's PS3 (CEX 4.93 + PS3HEN 3.6.0): the G7 SE navigates the XMB and
+its Xbox button opens the PS menu. Installed permanently: `/dev_hdd0/boot_plugins.txt` lists
+`/dev_hdd0/plugins/gippad.sprx` after webMAN. The exact binary installed is
+`release/gippad-v0.1.sprx`.
+
+Not yet confirmed by a test: button-by-button mapping, unplug/replug, and in-game input
+(the data-insert-mode syscall argument in `src/vpad.c` is the one open question; it only
+affects games, not the XMB).
+
+### If the XMB ever misbehaves after boot
+
+The plugin waits 10 s before touching anything, and webMAN's FTP is up by then, so remove the
+plugin's line from the boot list over FTP and restart:
+
+    curl ftp://<ps3>/dev_hdd0/boot_plugins.txt -o boot_plugins.txt
+    # delete the gippad line, then
+    curl -T boot_plugins.txt ftp://<ps3>/dev_hdd0/boot_plugins.txt
+    curl http://<ps3>/restart.ps3

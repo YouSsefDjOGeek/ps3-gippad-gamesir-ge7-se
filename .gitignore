@@ -6,3 +6,4 @@ build/
 *.prx
 *.sprx
 *.map
+!release/*.sprx

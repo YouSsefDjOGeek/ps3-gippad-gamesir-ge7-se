@@ -1,6 +1,9 @@
 # gippad — GameSir G7 SE on PS3 (Xbox One protocol VSH plugin)
 
 Date: 2026-12-13. Status: approved in chat (approach A, "G7 SE only", "working first, not perfect").
+Outcome 2026-12-13: v0.1 built, loaded and working on the XMB the same day; step 1b dropped
+(see `reference/g7se-modes.md`: the identity is decided during lv2 enumeration, before any
+plugin runs). Installed in `boot_plugins.txt` at the owner's request before steps 4-5 were tested.
 
 ## Goal
 
